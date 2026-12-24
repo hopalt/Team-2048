@@ -275,6 +275,15 @@ def home(t):
 '''
 
 
+DRAFTS3 = [
+    ('icon3_d1_shield_only', 'D1 · 방패만', '숫자 없이 화면 가득 방패 하나. 가장 단순하다. 보안 앱처럼 보일 수 있다.'),
+    ('icon3_d2_smile', 'D2 · 웃는 모니터', '화면에 초록 도트로 웃는 얼굴. 모니터가 마스코트가 된다. 키 아트 구석의 그 모니터다.'),
+    ('icon3_d3_inside', 'D3 · 화면 속 방어막', '화면 안에 갇힌 악성코드와 방어막, 받치는 타일 2·4.'),
+    ('icon3_d4_tiles_guard', 'D4 · 타일 벽', '타일 2·4·8·16의 벽과 방패, 바깥에서 튕기는 악성코드 둘. D안과 가장 가깝다.'),
+    ('icon3_d5_hank_phosphor', 'D5 · 인광 초상', '초록 인광 한 색으로 그린 도트 초상. 1980년대 터미널 느낌. 콧수염이 붙어 행크와 다르게 나왔다.'),
+    ('icon3_d6_bold', 'D6 · 굵은 D안', 'D안을 더 굵고 통통하게. 방패 안의 2048, 모니터 위에 올라앉은 악성코드.'),
+]
+
 DRAFTS2 = [
     ('icon2_g_hank_guard', 'G · 행크와 방어막', '머그잔을 든 행크, 뒤에서 다가오는 악성코드가 방어막에 막힌다. 인물과 “지킨다”가 한눈에 보인다.'),
     ('icon2_h_glasses', 'H · 안경', '얼굴 초근접. 안경에 터미널과 악성코드가 비친다. 작게 줄여도 얼굴이 가장 크게 남는다.'),
@@ -305,6 +314,7 @@ def icons():
                   f'<img src="img/{key}_192.png" alt="" width="40" height="40"></div>'
                   f'<h3>{html.escape(name)}</h3><p>{html.escape(note)}</p></article>')
 
+    cards3 = ''.join(card(*d) for d in DRAFTS3)
     cards2 = ''.join(card(*d) for d in DRAFTS2)
     cards = ''.join(card(*d) for d in DRAFTS)
     return head(t, 'icons/', '<meta name="robots" content="noindex, nofollow">\n') + f'''<body>
@@ -315,7 +325,10 @@ def icons():
   <p class="kicker">검토용</p>
   <h1>앱 아이콘 초안</h1>
   <p class="lede">큰 그림 아래의 작은 그림들은 홈 화면에서 보이는 크기(96·64·40픽셀)와 둥글게 잘렸을 때의 모습입니다. 마음에 드는 것을 고르거나, 섞고 싶은 부분을 알려 주세요.</p>
-  <h2 style="margin-top:48px">2차 · 사람과 서버실</h2>
+  <h2 style="margin-top:48px">3차 · D안(CRT 모니터)의 변주</h2>
+  <p class="lede">D안의 옛날 모니터를 그대로 두고 화면 속 내용과 주변만 바꿨습니다.</p>
+  <div class="drafts">{cards3}</div>
+  <h2 style="margin-top:64px">2차 · 사람과 서버실</h2>
   <p class="lede">1차가 숫자 퍼즐 게임으로만 보여서, 인물과 서버실을 앞에 세워 다시 그렸습니다. 숫자는 뺐습니다.</p>
   <div class="drafts">{cards2}</div>
   <h2 style="margin-top:64px">1차 · 숫자 타일</h2>
