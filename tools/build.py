@@ -275,6 +275,15 @@ def home(t):
 '''
 
 
+DRAFTS2 = [
+    ('icon2_g_hank_guard', 'G · 행크와 방어막', '머그잔을 든 행크, 뒤에서 다가오는 악성코드가 방어막에 막힌다. 인물과 “지킨다”가 한눈에 보인다.'),
+    ('icon2_h_glasses', 'H · 안경', '얼굴 초근접. 안경에 터미널과 악성코드가 비친다. 작게 줄여도 얼굴이 가장 크게 남는다.'),
+    ('icon2_i_duo', 'I · 행크와 세이디', '두 사람이 등을 맞대고 선다. 팀 이야기라는 점이 드러난다. 작은 크기에서는 조금 복잡하다.'),
+    ('icon2_j_server_door', 'J · 서버실 문 앞', '서버실로 몰려오는 악성코드를 마주 선 세 사람의 뒷모습. 분위기는 좋지만 얼굴이 없다.'),
+    ('icon2_k_badge', 'K · 사원증', '행크의 사원증을 악성코드가 물고 늘어진다. 회사 코미디 느낌이 가장 강하다.'),
+    ('icon2_l_pixel_hank', 'L · 도트 행크', '방패를 든 도트 그림 행크. 고전 SRPG의 초상 느낌.'),
+]
+
 DRAFTS = [
     ('icon_a_tile_shield', 'A · 타일 방패', '방패 모양의 2048 타일에 악성코드가 부딪혀 튕겨 나간다. 가장 단순해서 작게 줄여도 잘 읽힌다.'),
     ('icon_b_hank', 'B · 행크', '머그잔을 든 행크와 타일 2·4·8. 이야기 게임이라는 점이 가장 잘 드러난다. 작은 크기에서는 얼굴이 뭉개질 수 있다.'),
@@ -288,14 +297,16 @@ DRAFTS = [
 
 def icons():
     t = dict(KO, base='../', title='앱 아이콘 초안 — 2048 디펜스 팀', desc='앱 아이콘 초안 검토용 페이지.')
-    cards = ''
-    for key, name, note in DRAFTS:
-        cards += (f'<article class="draft"><img class="big" src="img/{key}_512.webp" alt="{html.escape(name)}" width="512" height="512">'
+    def card(key, name, note):
+        return (f'<article class="draft"><img class="big" src="img/{key}_512.webp" alt="{html.escape(name)}" width="512" height="512">'
                   f'<div class="sizes"><img src="img/{key}_192.png" alt="" width="96" height="96">'
                   f'<img src="img/{key}_192.png" alt="" width="64" height="64">'
                   f'<img class="round" src="img/{key}_192.png" alt="" width="64" height="64">'
                   f'<img src="img/{key}_192.png" alt="" width="40" height="40"></div>'
                   f'<h3>{html.escape(name)}</h3><p>{html.escape(note)}</p></article>')
+
+    cards2 = ''.join(card(*d) for d in DRAFTS2)
+    cards = ''.join(card(*d) for d in DRAFTS)
     return head(t, 'icons/', '<meta name="robots" content="noindex, nofollow">\n') + f'''<body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../">2048 <b>DEFENSE TEAM</b></a>
@@ -303,7 +314,11 @@ def icons():
 <main class="review"><div class="wrap">
   <p class="kicker">검토용</p>
   <h1>앱 아이콘 초안</h1>
-  <p class="lede">초안 일곱 장입니다. 큰 그림 아래의 작은 그림들은 홈 화면에서 보이는 크기(96·64·40픽셀)와 둥글게 잘렸을 때의 모습입니다. 마음에 드는 것을 고르거나, 섞고 싶은 부분을 알려 주세요.</p>
+  <p class="lede">큰 그림 아래의 작은 그림들은 홈 화면에서 보이는 크기(96·64·40픽셀)와 둥글게 잘렸을 때의 모습입니다. 마음에 드는 것을 고르거나, 섞고 싶은 부분을 알려 주세요.</p>
+  <h2 style="margin-top:48px">2차 · 사람과 서버실</h2>
+  <p class="lede">1차가 숫자 퍼즐 게임으로만 보여서, 인물과 서버실을 앞에 세워 다시 그렸습니다. 숫자는 뺐습니다.</p>
+  <div class="drafts">{cards2}</div>
+  <h2 style="margin-top:64px">1차 · 숫자 타일</h2>
   <div class="drafts">{cards}</div>
 </div></main>
 </body>
