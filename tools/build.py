@@ -275,6 +275,13 @@ def home(t):
 '''
 
 
+DRAFTS4 = [
+    ('icon4_d6_virus_a', 'D6-가 · 방패 모니터 + 악성코드', '굵은 D6 위에 큰 악성코드가 올라앉았다. 방패와 2048이 다 보인다.'),
+    ('icon4_d6_virus_b', 'D6-나 · 더 크게', '악성코드를 더 키워 화면 위까지 덮친다. 작게 줄여도 붉은 얼굴이 남는다.'),
+    ('icon4_d2_virus_a', 'D2-가 · 웃는 모니터 + 악성코드', '웃는 모니터의 오른쪽 위 모서리에 큰 악성코드가 매달렸다.'),
+    ('icon4_d2_virus_b', 'D2-나 · 더 크게', '악성코드가 화면 위쪽을 덮치는데도 모니터는 웃고 있다.'),
+]
+
 DRAFTS3 = [
     ('icon3_d1_shield_only', 'D1 · 방패만', '숫자 없이 화면 가득 방패 하나. 가장 단순하다. 보안 앱처럼 보일 수 있다.'),
     ('icon3_d2_smile', 'D2 · 웃는 모니터', '화면에 초록 도트로 웃는 얼굴. 모니터가 마스코트가 된다. 키 아트 구석의 그 모니터다.'),
@@ -314,6 +321,7 @@ def icons():
                   f'<img src="img/{key}_192.png" alt="" width="40" height="40"></div>'
                   f'<h3>{html.escape(name)}</h3><p>{html.escape(note)}</p></article>')
 
+    cards4 = ''.join(card(*d) for d in DRAFTS4)
     cards3 = ''.join(card(*d) for d in DRAFTS3)
     cards2 = ''.join(card(*d) for d in DRAFTS2)
     cards = ''.join(card(*d) for d in DRAFTS)
@@ -325,7 +333,10 @@ def icons():
   <p class="kicker">검토용</p>
   <h1>앱 아이콘 초안</h1>
   <p class="lede">큰 그림 아래의 작은 그림들은 홈 화면에서 보이는 크기(96·64·40픽셀)와 둥글게 잘렸을 때의 모습입니다. 마음에 드는 것을 고르거나, 섞고 싶은 부분을 알려 주세요.</p>
-  <h2 style="margin-top:48px">3차 · D안(CRT 모니터)의 변주</h2>
+  <h2 style="margin-top:48px">4차 · 악성코드를 크게</h2>
+  <p class="lede">D6과 D2에 악성코드를 크게 올렸습니다. 새로 그린 것이 아니라 E안의 도트 악성코드를 오려 붙인 시안이고, 그림이 아이콘을 꽉 채우도록 여백도 줄였습니다.</p>
+  <div class="drafts">{cards4}</div>
+  <h2 style="margin-top:64px">3차 · D안(CRT 모니터)의 변주</h2>
   <p class="lede">D안의 옛날 모니터를 그대로 두고 화면 속 내용과 주변만 바꿨습니다.</p>
   <div class="drafts">{cards3}</div>
   <h2 style="margin-top:64px">2차 · 사람과 서버실</h2>
