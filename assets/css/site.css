@@ -282,3 +282,7 @@ footer p { margin: 0; max-width: 46em; }
 .draft h3 { margin: 16px 0 4px; font-size: 18px; }
 .draft p { margin: 0; font-size: 14.5px; color: var(--dim); line-height: 1.6; }
 .draft .sign { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--phos); }
+
+/* "Read the story" under the premise: one button and a short note beside it. */
+.cta.read { align-items: center; margin-top: 26px; }
+.cta.read span { color: var(--faint); font-size: 14px; }

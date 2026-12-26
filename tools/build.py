@@ -16,11 +16,12 @@ KO = {
     'lang': 'ko', 'base': '', 'other': ('EN', 'en/', 'English'),
     'title': '2048 디펜스 팀 — 서버실을 지키는 이야기 SRPG',
     'desc': '평범한 회사의 지하 전산실 팀이 1986년부터 AI 시대까지, 실제로 있었던 악성코드를 숫자 타일로 막아 내는 턴제 이야기 SRPG.',
-    'nav': [('story', '이야기'), ('play', '전투'), ('eras', '연대기'), ('team', '팀'), ('screens', '화면')],
+    'nav': [('story', '이야기'), ('play', '전투'), ('eras', '연대기'), ('team', '팀'), ('screens', '화면'), ('script/', '스토리 읽기')],
+    'read': ('스토리 읽기', '1장부터 7장까지 대사 전체. 결말까지 다 나옵니다.'),
     'h1': '2048 디펜스 팀', 'name': '2048 DEFENSE TEAM',
     'line': '최초의 바이러스가 나온 날부터<br>우리는 서버실을 지켜 왔다.',
     'sub': '평범한 회사의 지하 전산실. 숫자 타일을 합쳐, 실제로 있었던 악성코드를 한 해씩 막아 내는 턴제 이야기 SRPG.',
-    'cta': [('story', '이야기 보기'), ('screens', '화면 보기')],
+    'cta': [('story', '이야기 보기'), ('screens', '화면 보기'), ('script/', '스토리 읽기')],
     'status': '개발 중 · Android · 한국어판 먼저, 영어판 준비 중',
     'hero_alt': '서버실 앞에 선 전산팀 여섯 명. 뒤에는 초록빛 숫자 타일이 쌓여 있고 붉은 도트 악성코드가 몰려온다.',
     'story_k': '이야기', 'story_h': '아무 일도 없게 만드는 게<br>일이다.',
@@ -174,10 +175,15 @@ def head(t, path, extra=''):
 def home(t):
     b = t['base']
     e = html.escape
-    nav = ''.join(f'<a href="#{i}">{e(n)}</a>' for i, n in t['nav'])
+    # A nav target with a slash is another page; the rest are sections of this one.
+    nav = ''.join(f'<a href="{b + i if "/" in i else "#" + i}">{e(n)}</a>' for i, n in t['nav'])
+    read = ''
+    if 'read' in t:
+        read = (f'<div class="cta read"><a class="btn" href="{b}script/">{e(t["read"][0])}</a>'
+                f'<span>{e(t["read"][1])}</span></div>')
     code, href, label = t['other']
     cta = ''.join(
-        f'<a class="btn{"" if k == 0 else " ghost"}" href="#{i}">{e(n)}</a>'
+        f'<a class="btn{"" if k == 0 else " ghost"}" href="{b + i if "/" in i else "#" + i}">{e(n)}</a>'
         for k, (i, n) in enumerate(t['cta']))
     rules = ''.join(
         f'<article class="rule"><div class="no">{k:02d}</div><h3>{e(h)}</h3><p>{e(p)}</p></article>'
@@ -232,6 +238,7 @@ def home(t):
     <p class="kicker">{e(t['story_k'])}</p>
     <h2>{t['story_h']}</h2>
     {story}
+    {read}
   </div>
   <div class="phone"><img src="{b}assets/img/shot-story.webp" alt="{e(t['story_alt'])}" width="540" height="1110" loading="lazy"></div>
 </div></section>
@@ -392,4 +399,10 @@ if len(sys.argv) > 1:
     mark = '<head>'
     assert mark in src, 'reading page has no <head>'
     src = src.replace(mark, mark + '\n<meta name="robots" content="noindex, nofollow">', 1)
+    # Review marks: tap a line, write a note, copy the list (assets/js/review.js).
+    end = '</head>'
+    assert end in src and '<nav>' in src, 'reading page has no </head> or <nav>'
+    src = src.replace(end, '<link rel="stylesheet" href="../assets/css/review.css?v=1">\n'
+                           '<script defer src="../assets/js/review.js?v=1"></script>\n' + end, 1)
+    src = src.replace('<nav>', '<nav><a href="../">홈</a>', 1)
     write('script/index.html', src)

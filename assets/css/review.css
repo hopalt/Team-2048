@@ -1,0 +1,72 @@
+/* Review marks on the reading copy of the script (/script/). See assets/js/review.js. */
+.rv-ready { padding-bottom: 5rem; }
+/* Eight links (home + seven chapters) stay on one row, so the sticky bar stays short. */
+.rv-ready nav { flex-wrap: nowrap; gap: .2rem; }
+.rv-ready nav a { min-width: 0; padding: .35rem 0; }
+.rv-hint { background: #fff4cc; border-radius: 6px; padding: .5rem .7rem; color: #5c4a10; }
+.rv-line { cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: rgba(224, 168, 0, .25); }
+.rv-line.rv-on { background-color: #fff1b8; box-shadow: -5px 0 0 #e0a800; }
+.rv-line.rv-noted::after { content: " ✎"; color: #9a6c00; font-style: normal; font-weight: 700; }
+
+.rv-box { margin: .3rem 0 .8rem; padding: .5rem; border: 1px solid #e0a800; border-radius: 8px; background: #fffaf0; }
+.rv-memo, .rv-out {
+  display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.5;
+  padding: .45rem .55rem; border: 1px solid #c9c2a8; border-radius: 6px; background: #fff; color: #1c2321; resize: vertical;
+}
+.rv-out { height: 45vh; font-size: 14px; }
+.rv-row { display: flex; gap: .4rem; justify-content: flex-end; margin-top: .45rem; flex-wrap: wrap; }
+.rv-btn {
+  font: inherit; font-size: .9rem; font-weight: 700; min-height: 2.4rem; padding: .3rem .9rem;
+  border: 1px solid #2e6b4a; border-radius: 6px; background: #eef3ee; color: #1f4d35; cursor: pointer;
+}
+.rv-btn.rv-main { background: #2e6b4a; color: #fff; }
+.rv-btn.rv-quiet { border-color: #c9c2a8; background: transparent; color: #7a4a3a; }
+.rv-btn:disabled { opacity: .45; cursor: default; }
+.rv-btn:focus-visible, .rv-memo:focus-visible { outline: 2px solid #e0a800; outline-offset: 1px; }
+
+.rv-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: .4rem;
+  padding: .5rem max(.8rem, env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom));
+  background: #fbfaf7; border-top: 1px solid #d9ddd6; box-shadow: 0 -4px 14px rgba(0, 0, 0, .08);
+}
+.rv-count { flex: 1; font-size: .9rem; font-weight: 700; color: #5b6660; }
+
+.rv-sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .45); display: flex; align-items: flex-end; justify-content: center; }
+.rv-sheet[hidden] { display: none; }
+.rv-panel {
+  width: 100%; max-width: 44rem; max-height: 82vh; overflow: auto; box-sizing: border-box;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); background: #fbfaf7; border-radius: 14px 14px 0 0;
+}
+.rv-h { margin: 0 0 .6rem; font-size: 1.05rem; }
+.rv-tip { margin: 0 0 .5rem; font-size: .9rem; color: #8a5a14; }
+.rv-list { list-style: none; margin: 0; padding: 0; }
+.rv-list li { padding: .7rem 0; border-top: 1px solid #d9ddd6; }
+.rv-where { display: block; font-size: .8rem; color: #5b6660; }
+.rv-quote { display: block; margin-top: .15rem; }
+.rv-note { display: block; margin-top: .2rem; color: #8a5a14; font-weight: 600; white-space: pre-wrap; }
+.rv-foot { position: sticky; bottom: 0; margin-top: .6rem; padding-top: .6rem; background: #fbfaf7; border-top: 1px solid #d9ddd6; }
+
+.rv-toast {
+  position: fixed; left: 50%; bottom: 4.6rem; z-index: 40; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+  padding: .55rem .9rem; border-radius: 8px; background: #1f4d35; color: #fff; font-size: .9rem; font-weight: 700;
+  transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center;
+}
+.rv-toast.rv-show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { .rv-toast { transition: none; } }
+@media print { .rv-bar, .rv-sheet, .rv-toast, .rv-box, .rv-hint { display: none !important; } .rv-ready { padding-bottom: 0; } }
+
+@media (prefers-color-scheme: dark) {
+  .rv-hint { background: #3a3214; color: #f0d98a; }
+  .rv-line.rv-on { background-color: #3d3410; box-shadow: -5px 0 0 #e0a800; }
+  .rv-line.rv-noted::after { color: #f0c040; }
+  .rv-box { background: #221f14; border-color: #b88a00; }
+  .rv-memo, .rv-out { background: #151a18; color: #e4e8e3; border-color: #4a4a3a; }
+  .rv-btn { background: #22302a; color: #a9d8bb; border-color: #3f8a62; }
+  .rv-btn.rv-main { background: #3f8a62; color: #fff; }
+  .rv-btn.rv-quiet { background: transparent; color: #e0a090; border-color: #4a4a3a; }
+  .rv-bar, .rv-panel, .rv-foot { background: #151a18; border-color: #2c3531; }
+  .rv-count, .rv-where { color: #a3ada7; }
+  .rv-list li { border-color: #2c3531; }
+  .rv-note, .rv-tip { color: #e0b060; }
+}
